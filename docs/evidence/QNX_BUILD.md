@@ -5,21 +5,21 @@ what it does not prove. Everything below was produced on 2026-12-15/16 (KST).
 
 ## Toolchain
 
-| Item | Value |
-| --- | --- |
-| Host | Windows 11 Pro |
-| SDK | QNX Software Development Platform 8.0.6 (GA8.0.6, baseline 8.0 build 141), installed with QNX Software Center 2.0.4 under a myQNX non-commercial licence |
-| Compiler | `qcc` driving GCC 12.2.0 (`gcc_ntox86_64_cxx`, `gcc_ntoaarch64le_cxx`) |
-| Flags | `-std=gnu++17 -O2 -Wall -Wextra -Wpedantic -lslog2` |
+| Item     | Value                                                                                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host     | Windows 11 Pro                                                                                                                                           |
+| SDK      | QNX Software Development Platform 8.0.6 (GA8.0.6, baseline 8.0 build 141), installed with QNX Software Center 2.0.4 under a myQNX non-commercial licence |
+| Compiler | `qcc` driving GCC 12.2.0 (`gcc_ntox86_64_cxx`, `gcc_ntoaarch64le_cxx`)                                                                                   |
+| Flags    | `-std=gnu++17 -O2 -Wall -Wextra -Wpedantic -lslog2`                                                                                                      |
 
 ## Result
 
 `native/platform/qnx8/qnx_pps_daemon.cpp`, the DBC decoder and the replay parser compile and link
 for both targets with zero compiler warnings.
 
-| Target | Binary | Size | ELF header |
-| --- | --- | --- | --- |
-| x86_64 (QNX QEMU image) | `native/build-qnx8/x86_64/qnx_pps_daemon` | 146,584 bytes | ELF64, Machine: x86-64 |
+| Target                             | Binary                                       | Size          | ELF header              |
+| ---------------------------------- | -------------------------------------------- | ------------- | ----------------------- |
+| x86_64 (QNX QEMU image)            | `native/build-qnx8/x86_64/qnx_pps_daemon`    | 146,584 bytes | ELF64, Machine: x86-64  |
 | aarch64le (Raspberry Pi 5, i.MX 8) | `native/build-qnx8/aarch64le/qnx_pps_daemon` | 134,360 bytes | ELF64, Machine: AArch64 |
 
 The binary links only QNX system libraries: `libslog2`, `libc++`, `libm`, `libc`, `libgcc_s`.
