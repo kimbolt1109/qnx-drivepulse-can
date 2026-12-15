@@ -21,12 +21,16 @@ every step is a human step (no automated submission from this repo).
     `slog2_register`/`slog2f`. It polls `/dev/can0` (`O_RDONLY`,
     `poll(POLLIN)`) and reads `RawCanMessage` structs. It **builds with the
     real QNX SDP 8.0.6 `qcc`** for x86_64 and aarch64le with zero warnings
-    (`docs/evidence/QNX_BUILD.md`), but has **not been run on a QNX target**.
+    (`docs/evidence/QNX_BUILD.md`) and **runs on QNX 8.0 under QEMU** (x86_64): the
+    60-frame replay output equals the expected file and the anomalies are logged through
+    slog2 (`docs/evidence/QNX_RUN.md`). Not run: a real CAN controller and the aarch64le
+    build.
     It does not use libpps: the SDP 8.0.6 sysroot has no `sys/pps.h` or
     `libpps`, so the lines come from the C++ encoder that the parity tests
     pin to the TS codec (strings are `key::value`, like the real PPS wire
     form). The lines were not compared byte for byte with libpps output.
-    Tick this bonus only if "builds but not run on QNX" is acceptable to you.
+    Tick this bonus if "runs on QNX under emulation, without CAN hardware or a PPS service"
+    is acceptable to you.
 
 ## Devpost form mapping (judging criteria)
 
@@ -37,13 +41,13 @@ every step is a human step (no automated submission from this repo).
   (`tests/fixtures/can_vectors.json`) in both languages. Verified locally
   2026-12-09, in the repo's order `build` → `lint` → `test`:
   `pnpm run build` exit 0, `pnpm run lint` exit 0 (incl. prettier check),
-  `pnpm run test` exit 0 (can-core 65, api 32, web 15 = 112 tests).
+  `pnpm run test` exit 0 (can-core 68, api 32, web 15 = 115 tests, re-run 2026-12-15).
   The host native tree was rebuilt inside the existing `native/build`
   (exit 0) and its CTest parity suite passed 1/1 the same day — the
   binaries there had been stale (pre-dating the 2026-12-05 Motorola fix)
-  and are now fresh. The QNX `qcc` cross-build is done
-  (`docs/evidence/QNX_BUILD.md`); the QEMU boot and `/dev/can0` capture remain
-  human steps and are **unverified**.
+  and are now fresh. The QNX `qcc` cross-build and the QEMU replay are done
+  (`docs/evidence/QNX_BUILD.md`, `docs/evidence/QNX_RUN.md`); the `/dev/can0` capture on a
+  Pi 5 remains a human step and is **unverified**.
 - Design: one shared golden-vector contract across TS and C++; standard
   Vector Motorola (`@0`) semantics in both decoders (owner decision
   2026-12-05, Gate #2 record); cockpit falls back to local replay when the

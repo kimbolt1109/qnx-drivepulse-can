@@ -1,0 +1,58 @@
+$ uname -a
+QNX qnxqemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[rc=0]
+$ cp /proc/boot/qnx_pps_daemon /proc/boot/drivepulse.dbc /proc/boot/drivepulse-demo.txt /proc/boot/drivepulse-demo.expected.txt /tmp/ && chmod +x /tmp/qnx_pps_daemon && echo copied
+copied
+[rc=0]
+$ cd /tmp && ./qnx_pps_daemon drivepulse.dbc --replay drivepulse-demo.txt --pps-path /tmp/telemetry.pps > replay.out 2> replay.err; echo exit=$?
+exit=0
+[rc=0]
+$ wc -l replay.out drivepulse-demo.expected.txt; tail -2 replay.out
+    423 replay.out
+    422 drivepulse-demo.expected.txt
+    845 total
+  Crc8=166
+replay done: 60 frames, 5 anomaly events
+[rc=0]
+$ diff replay.out drivepulse-demo.expected.txt && echo REPLAY MATCHES EXPECTED || echo REPLAY DIFFERS
+--- replay.out	2026-12-15 16:40:00.000000000 +0000
++++ drivepulse-demo.expected.txt	2026-12-15 16:39:50.000000000 +0000
+@@ -405,7 +405,6 @@
+   CoolantTemp=75
+   RollingCounter=1
+   Crc8=9
+-timeout id=0x100 anomalies=ECU_TIMEOUT
+ frame 59 id=0x100 crc=ok anomalies=-
+   VehicleSpeed=251.750
+   EngineRpm=1966.500
+@@ -420,4 +419,4 @@
+   CoolantTemp=75
+   RollingCounter=3
+   Crc8=166
+-replay done: 60 frames, 5 anomaly events
++replay done: 60 frames, 4 anomaly events
+REPLAY DIFFERS
+[rc=0]
+$ head -10 /tmp/telemetry.pps
+ts:n:326703
+msgId:n:256
+VehicleSpeed:n:87.250
+EngineRpm:n:2450.500
+Gear:n:3
+CoolantTemp:n:71
+RollingCounter:n:5
+Crc8:n:105
+crcValid:b:true
+anomalies::
+[rc=0]
+$ slog2info 2>&1 | grep -i drivepulse | head -6; true
+Dec 15 16:39:59.085              drivepulse.675856            anomalies*     0  drivepulse: CRC_MISMATCH on CAN 0x100: SAE J1850 CRC-8 checksum does not match the payload
+Dec 15 16:39:59.295              drivepulse.675856            anomalies      0  drivepulse: COUNTER_JUMP on CAN 0x100: rolling counter skipped 3 step(s)
+Dec 15 16:39:59.547              drivepulse.675856            anomalies      0  drivepulse: ECU_TIMEOUT on CAN 0x100: ECU silent for 63 ms (limit 60 ms)
+Dec 15 16:39:59.904              drivepulse.675856            anomalies      0  drivepulse: SLEW_EXCEEDED on CAN 0x100 signal VehicleSpeed: VehicleSpeed moved 150.250 in 21 ms (7.155/ms)
+Dec 15 16:40:00.313              drivepulse.675856            anomalies      0  drivepulse: ECU_TIMEOUT on CAN 0x100: ECU silent for 262 ms (limit 60 ms)
+[rc=0]
+$ ./qnx_pps_daemon drivepulse.dbc --pps-path /tmp/live.pps; echo exit=$?
+cannot open /dev/can0: No such file or directory
+exit=1
+[rc=0]

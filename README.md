@@ -10,9 +10,11 @@ speed, RPM, gear, coolant and battery gauges, a raw CAN frame inspector, red
 `native/` is the C++17 mirror of the decoder that becomes the QNX daemon.
 
 > The QNX daemon `qnx_pps_daemon` builds with the real QNX SDP 8.0.6 `qcc` for x86_64
-> and aarch64le with zero warnings (`docs/evidence/QNX_BUILD.md`). It has not been run
-> on a QNX target: the QEMU boot and the Pi 5 CAN/PPS check are unverified here.
-> Everything else — the TypeScript suites and the host C++ build + CTest parity suite —
+> and aarch64le with zero warnings (`docs/evidence/QNX_BUILD.md`) and **runs on QNX 8.0
+> under QEMU** (x86_64): the 60-frame replay prints exactly the expected output, writes the
+> PPS lines and logs the four anomalies through slog2 (`docs/evidence/QNX_RUN.md`).
+> Not verified: a real CAN controller (`/dev/can0`), the Raspberry Pi 5 run and a real PPS
+> service. Everything else — the TypeScript suites and the host C++ build + CTest parity suite —
 > is verified by the commands below.
 
 ## Quickstart
@@ -163,8 +165,9 @@ the repository root, after the build step):
 & $ctest --test-dir native/build -C Release -R replay --output-on-failure   # parser, session and expected-output tests
 ```
 
-QNX: the daemon **builds** with the QNX SDP 8.0.6 (`docs/evidence/QNX_BUILD.md`), but
-this replay has **not been run on a QNX target** yet. On the target, with
+QNX: the replay **ran on QNX 8.0 under QEMU** (`docs/evidence/QNX_RUN.md`) and printed exactly
+the expected file; the daemon builds with the QNX SDP 8.0.6 (`docs/evidence/QNX_BUILD.md`).
+To repeat it on a target, with
 `qnx_pps_daemon`, `drivepulse.dbc` and `drivepulse-demo.txt` copied over (the
 SDP 8.0.6 QEMU quickstart image lists no PPS service in its build manifests, so write
 the PPS lines to a file):

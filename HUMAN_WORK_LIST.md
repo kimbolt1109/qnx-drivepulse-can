@@ -3,8 +3,10 @@
 Everything below needs hardware, a licensed toolchain or a person, so it is not
 verified on this laptop. Each item has the exact command or step to finish it.
 
-Status 2026-12-16: section 1 (the `qcc` cross build) is done. The dated wave notes further
-down describe the state when they were written, including "stub syntax-check only".
+Status 2026-12-16: section 1 (the `qcc` cross build) is done, and section 2 (QEMU boot, replay)
+is done for x86_64 (`docs/evidence/QNX_RUN.md`); section 3 (Pi 5 and CAN HAT) is still open. The
+dated wave notes further down describe the state when they were written, including "stub
+syntax-check only".
 
 ## 0. Accounts and hardware (before anything else)
 
@@ -52,7 +54,9 @@ behind the script (x86_64, on a Windows host) were.
 ## 2. QEMU boot of the QNX image
 
 ```sh
-native/scripts/run_qemu.sh /path/to/qnx800-aarch64le.img native/build-qnx8-aarch64le/qnx_pps_daemon
+# done on Windows with the harness in docs/evidence/qemu-harness (see docs/evidence/QNX_RUN.md);
+# this script boots the x86_64 image with its real layout:
+QNX_IMAGE_DIR=~/qnx800/images/qemu/qemu/output native/scripts/run_qemu.sh
 ```
 
 Inside the guest: `qnx_pps_daemon drivepulse.dbc &` then

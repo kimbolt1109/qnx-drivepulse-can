@@ -108,11 +108,11 @@ Narration (only if recorded): "On QNX 8.0 the C++ decoder becomes a PPS
 daemon: frames off `/dev/can0`, anomalies announced via `slog2f`, deltas
 published where QNX tooling already looks."
 
-If the QEMU and Pi 5 beats have not run, end instead with: "The QNX daemon
-**builds with the QNX SDP 8.0.6 compiler** for x86_64 and aarch64le
-(`docs/evidence/QNX_BUILD.md`), but it has **not been run on a QNX target** —
-real frames need a CAN HAT on Pi 5; QEMU's `virt` machine has no CAN controller.
-Steps are in `HUMAN_WORK_LIST.md` sections 2–3."
+If the Pi 5 beat has not run, end with: "The QNX daemon **builds with the QNX SDP
+8.0.6 compiler** for x86_64 and aarch64le and **ran on QNX 8.0 under QEMU**: the
+60-frame replay matched the expected output (`docs/evidence/QNX_BUILD.md`,
+`docs/evidence/QNX_RUN.md`). Real CAN frames need a CAN HAT on a Pi 5, which has not
+been run; the steps are in `HUMAN_WORK_LIST.md` section 3."
 
 ## 2:40–3:00 — close
 

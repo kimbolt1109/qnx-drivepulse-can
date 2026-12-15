@@ -178,7 +178,8 @@ function defineScenarios(): readonly ScenarioDefinition[] {
       summary: {
         name: "can-spoof-attack",
         title: "CAN spoofing attack",
-        description: "After 320 ms every fourth frame carries a forged CRC-8 checksum.",
+        description:
+          "From 160 ms every fourth frame carries a forged CRC-8 checksum (8 frames in all).",
         frameCount: 40,
         durationMs: 39 * PERIOD_MS,
         injectedAnomalies: ["CRC_MISMATCH"],

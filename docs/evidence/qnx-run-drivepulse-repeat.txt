@@ -1,0 +1,41 @@
+$ uname -a
+QNX qnxqemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[rc=0]
+$ cp /proc/boot/qnx_pps_daemon /proc/boot/drivepulse.dbc /proc/boot/drivepulse-demo.txt /proc/boot/drivepulse-demo.expected.txt /tmp/ && chmod +x /tmp/qnx_pps_daemon && echo copied
+copied
+[rc=0]
+$ cd /tmp && ./qnx_pps_daemon drivepulse.dbc --replay drivepulse-demo.txt --pps-path /tmp/telemetry.pps > replay.out 2> replay.err; echo exit=$?
+exit=0
+[rc=0]
+$ wc -l replay.out drivepulse-demo.expected.txt; tail -2 replay.out
+    422 replay.out
+    422 drivepulse-demo.expected.txt
+    844 total
+  Crc8=166
+replay done: 60 frames, 4 anomaly events
+[rc=0]
+$ diff replay.out drivepulse-demo.expected.txt && echo REPLAY MATCHES EXPECTED || echo REPLAY DIFFERS
+REPLAY MATCHES EXPECTED
+[rc=0]
+$ head -10 /tmp/telemetry.pps
+ts:n:33621
+msgId:n:256
+VehicleSpeed:n:87.250
+EngineRpm:n:2450.500
+Gear:n:3
+CoolantTemp:n:71
+RollingCounter:n:5
+Crc8:n:105
+crcValid:b:true
+anomalies::
+[rc=0]
+$ slog2info 2>&1 | grep -i drivepulse | head -6; true
+Dec 15 16:36:43.740              drivepulse.684049            anomalies*     0  drivepulse: CRC_MISMATCH on CAN 0x100: SAE J1850 CRC-8 checksum does not match the payload
+Dec 15 16:36:43.965              drivepulse.684049            anomalies      0  drivepulse: COUNTER_JUMP on CAN 0x100: rolling counter skipped 3 step(s)
+Dec 15 16:36:44.235              drivepulse.684049            anomalies      0  drivepulse: ECU_TIMEOUT on CAN 0x100: ECU silent for 67 ms (limit 60 ms)
+Dec 15 16:36:44.614              drivepulse.684049            anomalies      0  drivepulse: SLEW_EXCEEDED on CAN 0x100 signal VehicleSpeed: VehicleSpeed moved 150.250 in 21 ms (7.155/ms)
+[rc=0]
+$ ./qnx_pps_daemon drivepulse.dbc --pps-path /tmp/live.pps; echo exit=$?
+cannot open /dev/can0: No such file or directory
+exit=1
+[rc=0]

@@ -66,6 +66,6 @@ Nothing here had been compiled against real QNX headers before this run:
 
 - Proven: the daemon source is valid for the QNX 8.0.6 headers and libraries and links for both
   architectures.
-- Not proven by this page: behaviour on a QNX target. Runtime evidence, if any, is in `QNX_RUN.md`
-  next to this file; if that file does not exist, the daemon has not been run on QNX.
+- Not proven by this page: behaviour on a QNX target. That is recorded in `QNX_RUN.md` next to this
+  file (x86_64 under QEMU, no CAN device). The aarch64le build has not been run.
 - The 115 TypeScript tests and 4 CTest cases run on the host, not on QNX.
