@@ -1,0 +1,6 @@
+node_modules/
+dist/
+pnpm-lock.yaml
+native/build/
+# CLAUDE.md must stay a byte-exact copy of the conventions kit; prettier would rewrap it.
+CLAUDE.md

@@ -1,0 +1,14 @@
+{
+  "name": "@drivepulse/api",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@drivepulse/can-core": "workspace:*"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "lint": "eslint . && tsc --noEmit"
+  }
+}

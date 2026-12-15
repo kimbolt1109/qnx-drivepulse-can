@@ -1,0 +1,33 @@
+# environment
+.env
+
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# test output
+coverage/
+
+# native build output (host CMake and QNX cross builds)
+native/build/
+native/build-qnx8-*/
+native/build-qnx8/
+.env.*
+!.env.example
+*keypair*
+*.key
+*.pem
+
+# agent session state
+.omc/
+.claude-flow/
+
+# generated reports
+reports/
+
+# native / rust artifacts
+target/
+*.so

@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "name": "DrivePulse shared CAN golden vectors",
+    "description": "One source of truth for the TypeScript can-core decoder and the C++17 QNX native mirror. Frames are decoded signal-by-signal; every expected value and every expected PPS delta document was hand-checked.",
+    "crc8": {
+      "poly": "0x1D",
+      "init": "0xFF",
+      "xorout": "0xFF",
+      "reflected": true,
+      "check": "0x4B"
+    },
+    "channel": "telemetry"
+  },
+  "dbc": "VERSION \"DrivePulse QNX 1.0 CAN vectors\"\n\nNS_ :\n\tNS_DESC_\n\tCM_\n\tBA_DEF_\n\tBA_\n\tVAL_\n\nBS_:\n\nBU_: ENGINE BRAKE SPOOFER\n\nBO_ 256 DRIVE_STATUS: 8 ENGINE\n SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|320] \"km/h\" BRAKE\n SG_ EngineRpm : 16|16@1+ (0.25,0) [0|9000] \"rpm\" BRAKE\n SG_ Gear : 32|4@1+ (1,-3) [-3|4] \"\" BRAKE\n SG_ CoolantTemp : 36|8@1- (1,-40) [-40|215] \"degC\" BRAKE\n SG_ RollingCounter : 44|4@1+ (1,0) [0|15] \"\" BRAKE\n SG_ Crc8 : 48|8@1+ (1,0) [0|255] \"\" BRAKE\n\nCM_ BO_ 256 \"Powertrain status frame, CRC-8 protected\";\n\nBO_ 512 BRAKE_STATUS: 8 BRAKE\n SG_ BrakePressure : 7|12@0- (0.5,0) [-1000|1000] \"bar\" ENGINE\n SG_ WheelSlip : 11|12@0+ (0.125,0) [0|511.875] \"\" ENGINE\n SG_ AbsActive : 31|1@0+ (1,0) [0|1] \"\" ENGINE\n SG_ BrakeTempRear : 30|7@0+ (1,-50) [-50|77] \"degC\" ENGINE\n SG_ MotorolaSigned : 47|16@0- (0.5,0) [-4096|4095] \"Nm\" ENGINE\n SG_ PadWear : 63|8@0+ (1,0) [0|100] \"%\" ENGINE\n\nBO_ 768 POWERTRAIN_LONG: 8 ENGINE\n SG_ Odometer64 : 0|64@1+ (1,0) [0|18014398509481983] \"m\" BRAKE",
+  "cases": [
+    {
+      "name": "decodes an Intel little-endian drive status frame",
+      "priorFrames": [],
+      "frame": {
+        "id": 256,
+        "data": [21, 34, 74, 38, 246, 86, 105, 0],
+        "timestampMs": 1000
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": [],
+        "signals": {
+          "VehicleSpeed": 87.25,
+          "EngineRpm": 2450.5,
+          "Gear": 3,
+          "CoolantTemp": 71,
+          "RollingCounter": 5,
+          "Crc8": 105
+        },
+        "ppsText": "@telemetry\nts:n:1000\nmsgId:n:256\nVehicleSpeed:n:87.250\nEngineRpm:n:2450.500\nGear:n:3\nCoolantTemp:n:71\nRollingCounter:n:5\nCrc8:n:105\ncrcValid:b:true\nanomalies::"
+      }
+    },
+    {
+      "name": "decodes a Motorola big-endian brake status frame",
+      "priorFrames": [],
+      "frame": {
+        "id": 512,
+        "data": [231, 1, 252, 205, 0, 251, 46, 42],
+        "timestampMs": 1000
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": [],
+        "signals": {
+          "BrakePressure": -200,
+          "WheelSlip": 63.5,
+          "AbsActive": 1,
+          "BrakeTempRear": 27,
+          "MotorolaSigned": -617,
+          "PadWear": 42
+        },
+        "ppsText": "@telemetry\nts:n:1000\nmsgId:n:512\nBrakePressure:n:-200\nWheelSlip:n:63.500\nAbsActive:n:1\nBrakeTempRear:n:27\nMotorolaSigned:n:-617\nPadWear:n:42\ncrcValid:b:true\nanomalies::"
+      }
+    },
+    {
+      "name": "decodes a 64-bit odometer without 32-bit truncation",
+      "priorFrames": [],
+      "frame": {
+        "id": 768,
+        "data": [255, 255, 255, 255, 255, 1, 0, 0],
+        "timestampMs": 1000
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": [],
+        "signals": {
+          "Odometer64": 2199023255551
+        },
+        "ppsText": "@telemetry\nts:n:1000\nmsgId:n:768\nOdometer64:n:2199023255551\ncrcValid:b:true\nanomalies::"
+      }
+    },
+    {
+      "name": "flags a spoofed CRC-8 payload",
+      "priorFrames": [],
+      "frame": {
+        "id": 256,
+        "data": [21, 34, 74, 38, 246, 86, 150, 0],
+        "timestampMs": 1000
+      },
+      "expect": {
+        "crcValid": false,
+        "anomalies": ["CRC_MISMATCH"],
+        "signals": {
+          "VehicleSpeed": 87.25,
+          "EngineRpm": 2450.5,
+          "Gear": 3,
+          "CoolantTemp": 71,
+          "RollingCounter": 5,
+          "Crc8": 150
+        },
+        "ppsText": "@telemetry\nts:n:1000\nmsgId:n:256\nVehicleSpeed:n:87.250\nEngineRpm:n:2450.500\nGear:n:3\nCoolantTemp:n:71\nRollingCounter:n:5\nCrc8:n:150\ncrcValid:b:false\nanomalies::CRC_MISMATCH"
+      }
+    },
+    {
+      "name": "flags a rolling counter jump",
+      "priorFrames": [
+        {
+          "id": 256,
+          "data": [21, 34, 74, 38, 246, 86, 105, 0],
+          "timestampMs": 1000
+        }
+      ],
+      "frame": {
+        "id": 256,
+        "data": [21, 34, 74, 38, 246, 150, 92, 0],
+        "timestampMs": 1020
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": ["COUNTER_JUMP"],
+        "signals": {
+          "VehicleSpeed": 87.25,
+          "EngineRpm": 2450.5,
+          "Gear": 3,
+          "CoolantTemp": 71,
+          "RollingCounter": 9,
+          "Crc8": 92
+        },
+        "ppsText": "@telemetry\nts:n:1020\nmsgId:n:256\nVehicleSpeed:n:87.250\nEngineRpm:n:2450.500\nGear:n:3\nCoolantTemp:n:71\nRollingCounter:n:9\nCrc8:n:92\ncrcValid:b:true\nanomalies::COUNTER_JUMP"
+      }
+    },
+    {
+      "name": "flags a frozen rolling counter",
+      "priorFrames": [
+        {
+          "id": 256,
+          "data": [21, 34, 74, 38, 246, 86, 105, 0],
+          "timestampMs": 1000
+        }
+      ],
+      "frame": {
+        "id": 256,
+        "data": [21, 34, 74, 38, 246, 86, 105, 0],
+        "timestampMs": 1020
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": ["COUNTER_JUMP"],
+        "signals": {
+          "VehicleSpeed": 87.25,
+          "EngineRpm": 2450.5,
+          "Gear": 3,
+          "CoolantTemp": 71,
+          "RollingCounter": 5,
+          "Crc8": 105
+        },
+        "ppsText": "@telemetry\nts:n:1020\nmsgId:n:256\nVehicleSpeed:n:87.250\nEngineRpm:n:2450.500\nGear:n:3\nCoolantTemp:n:71\nRollingCounter:n:5\nCrc8:n:105\ncrcValid:b:true\nanomalies::COUNTER_JUMP"
+      }
+    },
+    {
+      "name": "flags a physically impossible slew rate",
+      "priorFrames": [
+        {
+          "id": 256,
+          "data": [0, 0, 74, 38, 246, 22, 56, 0],
+          "timestampMs": 1000
+        }
+      ],
+      "frame": {
+        "id": 256,
+        "data": [152, 58, 74, 38, 246, 38, 64, 0],
+        "timestampMs": 1010
+      },
+      "expect": {
+        "crcValid": true,
+        "anomalies": ["SLEW_EXCEEDED"],
+        "signals": {
+          "VehicleSpeed": 150,
+          "EngineRpm": 2450.5,
+          "Gear": 3,
+          "CoolantTemp": 71,
+          "RollingCounter": 2,
+          "Crc8": 64
+        },
+        "ppsText": "@telemetry\nts:n:1010\nmsgId:n:256\nVehicleSpeed:n:150\nEngineRpm:n:2450.500\nGear:n:3\nCoolantTemp:n:71\nRollingCounter:n:2\nCrc8:n:64\ncrcValid:b:true\nanomalies::SLEW_EXCEEDED"
+      }
+    }
+  ],
+  "watchdog": {
+    "config": {
+      "expectedPeriodMs": 20,
+      "timeoutFactor": 3,
+      "maxCounterJump": 1,
+      "maxSlewPerMs": 2.5,
+      "slewSignals": ["VehicleSpeed"]
+    },
+    "cases": [
+      {
+        "name": "times out a silent ECU once",
+        "steps": [
+          {
+            "type": "frame",
+            "id": 256,
+            "data": [21, 34, 74, 38, 246, 86, 105, 0],
+            "timestampMs": 1000
+          },
+          {
+            "type": "tick",
+            "timestampMs": 1070
+          },
+          {
+            "type": "tick",
+            "timestampMs": 1100
+          }
+        ],
+        "expect": ["ECU_TIMEOUT"]
+      },
+      {
+        "name": "flags a frozen counter between frames",
+        "steps": [
+          {
+            "type": "frame",
+            "id": 256,
+            "data": [21, 34, 74, 38, 246, 86, 105, 0],
+            "timestampMs": 1000
+          },
+          {
+            "type": "frame",
+            "id": 256,
+            "data": [21, 34, 74, 38, 246, 86, 105, 0],
+            "timestampMs": 1015
+          },
+          {
+            "type": "tick",
+            "timestampMs": 1020
+          }
+        ],
+        "expect": ["COUNTER_JUMP"]
+      }
+    ]
+  }
+}

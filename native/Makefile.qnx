@@ -1,0 +1,35 @@
+# Build, test and cross-build DrivePulse on a QNX SDP 8.0 host (Linux/macOS).
+#
+#   make            # host build + CTest parity suite
+#   make qnx8       # cross build for the target board (aarch64le)
+#   make cli        # decode one frame on the host
+
+BUILD_DIR ?= build
+QNX_BUILD_DIR ?= build-qnx8
+QNX_ARCH ?= aarch64le
+FIXTURE ?= ../tests/fixtures/can_vectors.json
+
+.PHONY: all configure host test cli qnx8 clean
+
+all: host test
+
+configure:
+	cmake -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=Release -DCAN_VECTORS_PATH=$(abspath $(FIXTURE))
+
+host: configure
+	cmake --build $(BUILD_DIR) --config Release
+
+test: host
+	ctest --test-dir $(BUILD_DIR) -C Release --output-on-failure
+
+cli: host
+	./$(BUILD_DIR)/host_can_cli --dbc drivepulse.dbc --id 100 15 22 4a 26 f6 56 69 00
+
+qnx8:
+	cmake -S . -B $(QNX_BUILD_DIR) -DCMAKE_TOOLCHAIN_FILE=cmake/qnx8-toolchain.cmake \
+		-DQNX_ARCH=$(QNX_ARCH) -DCMAKE_BUILD_TYPE=Release
+	cmake --build $(QNX_BUILD_DIR) --config Release
+
+clean:
+	cmake -E remove_directory $(BUILD_DIR)
+	cmake -E remove_directory $(QNX_BUILD_DIR)

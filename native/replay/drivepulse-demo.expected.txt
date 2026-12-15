@@ -1,0 +1,422 @@
+frame 1 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=87.250
+  EngineRpm=2450.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=5
+  Crc8=105
+frame 2 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=87.500
+  EngineRpm=2452.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=6
+  Crc8=102
+frame 3 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=87.750
+  EngineRpm=2454.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=7
+  Crc8=3
+frame 4 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=88
+  EngineRpm=2456.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=8
+  Crc8=104
+frame 5 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=88.250
+  EngineRpm=2458.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=9
+  Crc8=97
+frame 6 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=88.500
+  EngineRpm=2460.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=10
+  Crc8=138
+frame 7 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=88.750
+  EngineRpm=2462.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=11
+  Crc8=171
+frame 8 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=89
+  EngineRpm=2464.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=12
+  Crc8=29
+frame 9 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=89.250
+  EngineRpm=2466.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=13
+  Crc8=20
+frame 10 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=89.500
+  EngineRpm=2468.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=14
+  Crc8=15
+frame 11 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=89.750
+  EngineRpm=2470.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=15
+  Crc8=180
+frame 12 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=90
+  EngineRpm=2472.500
+  Gear=3
+  CoolantTemp=71
+  RollingCounter=0
+  Crc8=223
+frame 13 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=90.250
+  EngineRpm=2474.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=1
+  Crc8=69
+frame 14 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=90.500
+  EngineRpm=2476.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=2
+  Crc8=98
+frame 15 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=90.750
+  EngineRpm=2478.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=3
+  Crc8=87
+frame 16 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=91
+  EngineRpm=2480.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=4
+  Crc8=96
+frame 17 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=91.250
+  EngineRpm=2482.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=5
+  Crc8=85
+frame 18 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=91.500
+  EngineRpm=2484.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=6
+  Crc8=114
+frame 19 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=91.750
+  EngineRpm=2486.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=7
+  Crc8=23
+frame 20 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=92
+  EngineRpm=2488.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=8
+  Crc8=124
+frame 21 id=0x100 crc=bad anomalies=CRC_MISMATCH
+  VehicleSpeed=92.250
+  EngineRpm=2490.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=9
+  Crc8=3
+frame 22 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=92.500
+  EngineRpm=2492.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=10
+  Crc8=189
+frame 23 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=92.750
+  EngineRpm=2494.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=11
+  Crc8=180
+frame 24 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=93
+  EngineRpm=2496.500
+  Gear=3
+  CoolantTemp=72
+  RollingCounter=12
+  Crc8=141
+frame 25 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=93.250
+  EngineRpm=2498.500
+  Gear=3
+  CoolantTemp=73
+  RollingCounter=13
+  Crc8=24
+frame 26 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=93.500
+  EngineRpm=1900.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=14
+  Crc8=231
+frame 27 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=93.750
+  EngineRpm=1902.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=15
+  Crc8=238
+frame 28 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=94
+  EngineRpm=1904.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=0
+  Crc8=17
+frame 29 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=94.250
+  EngineRpm=1906.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=1
+  Crc8=116
+frame 30 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=94.500
+  EngineRpm=1908.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=2
+  Crc8=123
+frame 31 id=0x100 crc=ok anomalies=COUNTER_JUMP
+  VehicleSpeed=94.750
+  EngineRpm=1910.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=6
+  Crc8=10
+frame 32 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=95
+  EngineRpm=1912.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=7
+  Crc8=229
+frame 33 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=95.250
+  EngineRpm=1914.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=8
+  Crc8=98
+frame 34 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=95.500
+  EngineRpm=1916.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=9
+  Crc8=186
+frame 35 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=95.750
+  EngineRpm=1918.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=10
+  Crc8=8
+frame 36 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=96
+  EngineRpm=1920.500
+  Gear=4
+  CoolantTemp=73
+  RollingCounter=11
+  Crc8=12
+frame 37 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=96.250
+  EngineRpm=1922.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=12
+  Crc8=80
+frame 38 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=96.500
+  EngineRpm=1924.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=13
+  Crc8=204
+frame 39 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=96.750
+  EngineRpm=1926.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=14
+  Crc8=58
+frame 40 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=97
+  EngineRpm=1928.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=15
+  Crc8=233
+timeout id=0x100 anomalies=ECU_TIMEOUT
+frame 41 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=97.250
+  EngineRpm=1930.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=0
+  Crc8=82
+frame 42 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=97.500
+  EngineRpm=1932.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=1
+  Crc8=128
+frame 43 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=97.750
+  EngineRpm=1934.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=2
+  Crc8=38
+frame 44 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=98
+  EngineRpm=1936.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=3
+  Crc8=59
+frame 45 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=98.250
+  EngineRpm=1938.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=4
+  Crc8=154
+frame 46 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=98.500
+  EngineRpm=1940.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=5
+  Crc8=58
+frame 47 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=98.750
+  EngineRpm=1942.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=6
+  Crc8=120
+frame 48 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=99
+  EngineRpm=1944.500
+  Gear=4
+  CoolantTemp=74
+  RollingCounter=7
+  Crc8=191
+frame 49 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=99.250
+  EngineRpm=1946.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=8
+  Crc8=220
+frame 50 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=99.500
+  EngineRpm=1948.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=9
+  Crc8=124
+frame 51 id=0x100 crc=ok anomalies=SLEW_EXCEEDED
+  VehicleSpeed=249.750
+  EngineRpm=1950.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=10
+  Crc8=60
+frame 52 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=250
+  EngineRpm=1952.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=11
+  Crc8=68
+frame 53 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=250.250
+  EngineRpm=1954.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=12
+  Crc8=181
+frame 54 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=250.500
+  EngineRpm=1956.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=13
+  Crc8=21
+frame 55 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=250.750
+  EngineRpm=1958.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=14
+  Crc8=167
+frame 56 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=251
+  EngineRpm=1960.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=15
+  Crc8=46
+frame 57 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=251.250
+  EngineRpm=1962.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=0
+  Crc8=169
+frame 58 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=251.500
+  EngineRpm=1964.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=1
+  Crc8=9
+frame 59 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=251.750
+  EngineRpm=1966.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=2
+  Crc8=235
+frame 60 id=0x100 crc=ok anomalies=-
+  VehicleSpeed=252
+  EngineRpm=1968.500
+  Gear=4
+  CoolantTemp=75
+  RollingCounter=3
+  Crc8=166
+replay done: 60 frames, 4 anomaly events

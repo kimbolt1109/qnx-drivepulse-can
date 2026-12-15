@@ -1,0 +1,17 @@
+{
+  "name": "@drivepulse/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@drivepulse/can-core": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "lint": "eslint . && tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
+  }
+}
